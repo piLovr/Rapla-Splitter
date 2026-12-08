@@ -85,7 +85,7 @@ dann pushen (Image wird neu gebaut) oder bei gemounteter Datei `docker compose r
 
 ## Verhalten
 
-- Rapla wird pro Kurs höchstens alle 12 Stunden abgefragt (`cache_seconds` in `config.yaml`), egal wie viele URLs, Wahlfächer
+- Rapla wird pro Kurs höchstens alle 10 Minuten abgefragt (`cache_seconds` in `config.yaml`), egal wie viele URLs, Wahlfächer
   oder Builder-Vorschauen darauf zugreifen; gleichzeitige Anfragen teilen sich einen Abruf. Der Cache liegt im Arbeitsspeicher
   (ein Container-Neustart leert ihn). Ist Rapla nicht erreichbar, kommt die letzte gute Kopie, und Rapla wird erst nach
   `retry_seconds` (15 min) erneut gefragt.

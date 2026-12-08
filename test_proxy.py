@@ -141,7 +141,7 @@ class Filtering(unittest.TestCase):
         out = feed("vorlesungen", wahl="Signale")
         src_lines = set(TEXT.splitlines())
         extra = [l for l in out.splitlines() if l not in src_lines]
-        self.assertEqual(sorted(extra), ["X-PUBLISHED-TTL:PT1H", "X-WR-CALNAME:25B6 Vorlesungen"])
+        self.assertEqual(sorted(extra), ["REFRESH-INTERVAL;VALUE=DURATION:PT10M", "X-PUBLISHED-TTL:PT10M", "X-WR-CALNAME:25B6 Vorlesungen"])
 
 
 class Http(unittest.TestCase):

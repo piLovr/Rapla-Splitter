@@ -60,7 +60,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 def load_config(path):
     with open(path, encoding="utf-8") as f:
         cfg = yaml.safe_load(f)
-    cfg.setdefault("cache_seconds", 43200)
+    cfg.setdefault("cache_seconds", 600)
     cfg.setdefault("retry_seconds", 900)
     cfg.setdefault("negative_cache_seconds", 600)
     cfg.setdefault("client_ip_header", "CF-Connecting-IP")
@@ -283,7 +283,8 @@ def build_feed(text, cal, file_label, wahl_keywords, enabled_opts, cfg, nach_key
             if not header_done and data.startswith("VERSION:"):
                 eol = "\r\n" if data.endswith("\r\n") else "\n"
                 out.append(f"X-WR-CALNAME:{file_label} {CALENDARS[cal]}{eol}")
-                out.append(f"X-PUBLISHED-TTL:PT1H{eol}")
+                out.append(f"X-PUBLISHED-TTL:PT10M{eol}")
+                out.append(f"REFRESH-INTERVAL;VALUE=DURATION:PT10M{eol}")
                 header_done = True
             continue
         ev = parse_event(data)
@@ -614,7 +615,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, body, "application/json; charset=utf-8", {"Cache-Control": "no-store"})
         cal = ALIASES.get(m.group(1), m.group(1))
         body = build_feed(text, cal, file, wahl, enabled, CFG, nach)
-        self._send(200, body, "text/calendar; charset=utf-8", {"Cache-Control": "max-age=900"})
+        self._send(200, body, "text/calendar; charset=utf-8", {"Cache-Control": "max-age=600"})
 
 
 Handler.do_HEAD = Handler.do_GET
